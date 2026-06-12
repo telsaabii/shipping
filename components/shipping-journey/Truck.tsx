@@ -13,6 +13,7 @@ const TRUCK_YAW_OFFSET = Math.PI // model forward axis is unknown; rotate so it 
 // Chase camera offsets (in world units), expressed relative to truck heading.
 const CAM_BACK = 9               // distance behind the truck
 const CAM_UP = 4.5               // height above the truck
+const CAM_SIDE = 5               // lateral offset → 3/4 view of the truck's side
 const CAM_LOOK_AHEAD = 6         // how far ahead of the truck the camera looks
 const CAM_PULLBACK_EXTRA = 10    // additional pull-back applied over the final beat
 
@@ -38,6 +39,7 @@ export function Truck({ progressRef }: { progressRef: RefObject<number> }) {
   // Scratch vectors reused each frame (no per-frame allocation).
   const camPos = useMemo(() => new Vector3(), [])
   const lookAt = useMemo(() => new Vector3(), [])
+  const sideVec = useMemo(() => new Vector3(), [])
 
   useFrame(() => {
     const g = group.current
@@ -49,9 +51,12 @@ export function Truck({ progressRef }: { progressRef: RefObject<number> }) {
     g.position.copy(position)
     g.rotation.y = Math.atan2(tangent.x, tangent.z) + TRUCK_YAW_OFFSET
 
-    // Chase camera: behind the truck along -tangent, raised, looking ahead.
+    // Chase camera: behind the truck along -tangent, raised, looking ahead, and
+    // offset sideways so we see the truck's 3/4 profile instead of its rear doors.
     const pullback = 1 + CAM_PULLBACK_EXTRA * Math.max(0, (t - 0.75) / 0.25)
+    sideVec.set(-tangent.z, 0, tangent.x) // road left-normal in the XZ plane
     camPos.copy(position).addScaledVector(tangent, -CAM_BACK * pullback)
+    camPos.addScaledVector(sideVec, CAM_SIDE)
     camPos.y += CAM_UP * pullback // raise the camera in place — no per-frame allocation
     camera.position.lerp(camPos, 0.1) // smoothing so scrubbing doesn't snap
     lookAt.copy(position).addScaledVector(tangent, CAM_LOOK_AHEAD)
