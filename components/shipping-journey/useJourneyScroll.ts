@@ -35,11 +35,14 @@ export function useJourneyScroll(): {
       })
 
       // Cross-fade panels across four equal segments. Panel 0 is already visible;
-      // each subsequent panel fades in as the previous fades out.
+      // each subsequent panel fades in AS the previous fades out — both tweens share
+      // the same start time and linear ease so the opacity sum stays ~1 (no dark seam).
       const seg = 1 / panels.length
       panels.forEach((panel, i) => {
-        if (i > 0) tl.to(panels[i - 1], { opacity: 0, duration: seg * 0.4 }, (i - 1) * seg + seg * 0.6)
-        if (i > 0) tl.to(panel, { opacity: 1, duration: seg * 0.4 }, i * seg)
+        if (i === 0) return
+        const at = (i - 1) * seg + seg * 0.6
+        tl.to(panels[i - 1], { opacity: 0, duration: seg * 0.4, ease: 'none' }, at)
+        tl.to(panel, { opacity: 1, duration: seg * 0.4, ease: 'none' }, at)
       })
     },
     { scope: containerRef }
