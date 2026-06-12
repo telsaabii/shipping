@@ -11,5 +11,6 @@ describe('Button', () => {
   it('whatsapp variant builds a wa.me link', () => {
     render(<Button variant="whatsapp" wa="9610000000">Chat</Button>)
     expect(screen.getByRole('link', { name: /Chat/ })).toHaveAttribute('href', 'https://wa.me/9610000000')
+    expect(screen.getByRole('link', { name: /Chat/ })).toHaveAttribute('target', '_blank')
   })
 })

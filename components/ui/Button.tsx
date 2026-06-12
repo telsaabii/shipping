@@ -16,5 +16,6 @@ export function Button({ children, href, variant = 'primary', wa }: {
   wa?: string
 }) {
   const link = variant === 'whatsapp' && wa ? `https://wa.me/${wa}` : (href ?? '#')
-  return <a href={link} className={`${base} ${styles[variant]}`}>{children}</a>
+  const external = variant === 'whatsapp' && !!wa
+  return <a href={link} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={`${base} ${styles[variant]}`}>{children}</a>
 }
