@@ -9,4 +9,9 @@ describe('OriginCard', () => {
     expect(screen.getByText(/Beirut, Lebanon/)).toBeInTheDocument()
     expect(screen.getByText('Prime Shipping HQ')).toBeInTheDocument()
   })
+
+  it('displays coordinates with correct hemisphere indicators', () => {
+    render(<OriginCard />)
+    expect(screen.getByText(/33\.8919° N, 35\.5066° E/)).toBeInTheDocument()
+  })
 })

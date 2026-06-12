@@ -9,7 +9,8 @@ export function OriginCard() {
       <iframe title="origin map" src={o.mapsEmbedUrl} loading="lazy" className="h-40 w-full border-0 [filter:grayscale(.2)_saturate(1.1)]" />
       <div className="p-4">
         <p className="font-heading font-bold">{o.label}</p>
-        <p className="mt-1 text-xs text-white/60">{o.city}<br/>{o.coords.lat.toFixed(4)}° N, {o.coords.lng.toFixed(4)}° E</p>
+        <p className="mt-1 text-xs text-white/60">{o.city}<br/>
+          {Math.abs(o.coords.lat).toFixed(4)}° {o.coords.lat >= 0 ? 'N' : 'S'}, {Math.abs(o.coords.lng).toFixed(4)}° {o.coords.lng >= 0 ? 'E' : 'W'}</p>
         <div className="mt-3"><Button variant="whatsapp" wa={c.contact.whatsapp}>Chat on WhatsApp</Button></div>
       </div>
     </div>
