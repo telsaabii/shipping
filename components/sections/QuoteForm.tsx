@@ -18,8 +18,6 @@ const LABELS: Record<string, string> = {
 export function QuoteForm() {
   const { register, handleSubmit, formState: { errors } } = useForm<Record<string, string>>()
   const [sent, setSent] = useState(false)
-  // Determine which field (if any) has the first error — only one visible "Required" span at a time
-  const firstErrorField = c.quoteForm.fields.find(f => errors[f])
   return (
     <section id="quote" className="bg-[var(--navy-900)] py-20">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2">
@@ -51,7 +49,7 @@ export function QuoteForm() {
                       className="w-full rounded-lg border border-white/15 bg-white/5 p-3"
                     />
                   )}
-                  {errors[f] && f === firstErrorField && (
+                  {errors[f] && (
                     <span className="text-xs text-red-400">Required</span>
                   )}
                 </label>

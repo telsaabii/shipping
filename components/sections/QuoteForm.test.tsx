@@ -12,7 +12,7 @@ describe('QuoteForm', () => {
   it('shows validation errors on empty submit', async () => {
     render(<QuoteForm />)
     await userEvent.click(screen.getByRole('button', { name: /request quote/i }))
-    expect(await screen.findByText(/required/i)).toBeInTheDocument()
+    expect(await screen.findAllByText(/required/i)).toHaveLength(8)
   })
   it('shows the success state after a valid submit', async () => {
     render(<QuoteForm />)
