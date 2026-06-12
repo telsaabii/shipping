@@ -1,4 +1,4 @@
-import { CatmullRomCurve3, Vector3 } from 'three'
+import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Vector3 } from 'three'
 
 // World-space layout. The truck drives from warehouse (start) past the port
 // (mid) to the destination marker (end). All Y ~ 0 so the truck sits on the
@@ -36,4 +36,46 @@ export function sampleRoad(curve: CatmullRomCurve3, t: number) {
     position: curve.getPointAt(clamped),
     tangent: curve.getTangentAt(clamped).normalize(),
   }
+}
+
+// Height the road sits at above the ground plane — small positive lift so the
+// asphalt never z-fights with the ground at y=0.
+export const ROAD_Y = 0.02
+
+/**
+ * Triangle-strip ribbon of `width` world units centered on the curve, lying flat
+ * at y = ROAD_Y. Two vertices per sample (left/right of the tangent), two
+ * triangles per segment quad. `uv.y` runs along the curve so a tiling asphalt /
+ * dashed-centerline material can repeat down the road.
+ */
+export function buildRoadGeometry(curve: CatmullRomCurve3, width = 4, segments = 200): BufferGeometry {
+  const half = width / 2
+  const positions: number[] = []
+  const uvs: number[] = []
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments
+    const p = curve.getPointAt(t)
+    const tan = curve.getTangentAt(t).normalize()
+    // Left normal in the XZ plane (perpendicular to the tangent).
+    const nx = -tan.z
+    const nz = tan.x
+    positions.push(p.x + nx * half, ROAD_Y, p.z + nz * half)
+    positions.push(p.x - nx * half, ROAD_Y, p.z - nz * half)
+    uvs.push(0, t * segments, 1, t * segments)
+  }
+  const geo = new BufferGeometry()
+  geo.setAttribute('position', new BufferAttribute(new Float32Array(positions), 3))
+  geo.setAttribute('uv', new BufferAttribute(new Float32Array(uvs), 2))
+  // Two triangles per segment quad: (a,b,c) and (b,d,c).
+  const index: number[] = []
+  for (let i = 0; i < segments; i++) {
+    const a = i * 2
+    const b = a + 1
+    const c = a + 2
+    const d = a + 3
+    index.push(a, b, c, b, d, c)
+  }
+  geo.setIndex(index)
+  geo.computeVertexNormals()
+  return geo
 }
