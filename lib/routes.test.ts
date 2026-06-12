@@ -15,4 +15,8 @@ describe('routes', () => {
     const p = pointAlongPath([{lat:0,lng:0},{lat:0,lng:10},{lat:0,lng:20}], 1)
     expect(p).toEqual({lat:0,lng:20})
   })
+
+  it('throws on an empty path', () => {
+    expect(() => pointAlongPath([], 0.5)).toThrow('empty path')
+  })
 })

@@ -9,6 +9,7 @@ export function lerpLatLng(a: LatLng, b: LatLng, t: number): LatLng {
 }
 
 export function pointAlongPath(pts: LatLng[], t: number): LatLng {
+  if (pts.length === 0) throw new Error('pointAlongPath: empty path')
   if (pts.length === 1) return pts[0]
   const clamped = Math.max(0, Math.min(1, t))
   const seg = clamped * (pts.length - 1)
