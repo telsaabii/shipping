@@ -4,7 +4,7 @@ export interface LatLng { lat: number; lng: number }
 export interface RouteConfig {
   mode: TransportMode
   to: { label: string; lat: number; lng: number }
-  waypoints?: LatLng[] // REQUIRED for 'land' routes; every point must be on land
+  waypoints?: LatLng[] // REQUIRED for 'land' routes. Every point must be on land AND no straight segment between consecutive waypoints may cross water — add intermediate waypoints to keep every leg overland (vehicles interpolate linearly between waypoints).
 }
 
 export interface SiteConfig {

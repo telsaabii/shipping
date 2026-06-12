@@ -7,6 +7,7 @@ export interface VehicleFrame { lat: number; lng: number; altitude: number; mode
 // never a straight origin->destination line that could cross water (spec §4.2).
 // A land route missing waypoints (malformed config) parks at its destination,
 // which is itself a land point, preserving the never-on-water guarantee.
+// The guarantee depends on the curation contract in config/types.ts: consecutive waypoints must also have water-free straight segments between them.
 export function buildVehicleFrame(origin: LatLng, route: RouteConfig, t: number): VehicleFrame {
   const path: LatLng[] = route.mode === 'land'
     ? (route.waypoints?.length ? route.waypoints : [route.to])
