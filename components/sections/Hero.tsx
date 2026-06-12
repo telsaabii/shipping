@@ -37,7 +37,7 @@ export function Hero() {
         <span className="sr-only">Animated globe showing sea, air and land shipping routes</span>
         {use3D && <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`} aria-hidden>
           <GlobeErrorBoundary><Globe onReady={() => setReady(true)} paused={!visible} /></GlobeErrorBoundary></div>}
-        <img src={c.company.heroPoster} alt="" aria-hidden
+        <img src={c.company.heroPoster} alt="" aria-hidden width={1440} height={900}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${use3D && ready ? 'opacity-0' : 'opacity-90'}`} />
       </div>
       <div className="relative z-20 mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6">
