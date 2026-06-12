@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
 import { activeConfig as c } from '@/config/active'
 import { Button } from '@/components/ui/Button'
+import { GlobeErrorBoundary } from '@/components/hero/GlobeErrorBoundary'
 const Globe = dynamic(() => import('@/components/hero/Globe').then(m => m.Globe), { ssr: false })
 
 function canUse3D() {
@@ -34,7 +35,7 @@ export function Hero() {
     <section ref={sectionRef} className="relative min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_72%_40%,#1a4f7e,#0a1d34_60%)]">
       <div className="absolute right-0 top-0 h-full w-full md:w-[55%]">
         {use3D && <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`} aria-hidden>
-          <Globe onReady={() => setReady(true)} paused={!visible} /></div>}
+          <GlobeErrorBoundary><Globe onReady={() => setReady(true)} paused={!visible} /></GlobeErrorBoundary></div>}
         <img src={c.company.heroPoster} alt="" aria-hidden
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${use3D && ready ? 'opacity-0' : 'opacity-90'}`} />
       </div>
