@@ -6,6 +6,7 @@
   --ink-900:#0c1722; --gold-400:#e8b54a; --cta-from:#5a9fd4; --cta-to:#2f6fa8;
 }
 html { scroll-behavior: smooth; }
+body { font-family: var(--font-body), system-ui, sans-serif; }
 .font-heading { font-family: var(--font-heading), system-ui, sans-serif; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
