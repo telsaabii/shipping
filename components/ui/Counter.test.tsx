@@ -7,4 +7,9 @@ describe('Counter', () => {
     render(<Counter value={120} suffix="+" reducedMotion />)
     expect(screen.getByText('120+')).toBeInTheDocument()
   })
+
+  it('formats thousands with locale-stable comma separator', () => {
+    render(<Counter value={50000} suffix="+" reducedMotion />)
+    expect(screen.getByText('50,000+')).toBeInTheDocument()
+  })
 })

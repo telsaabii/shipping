@@ -21,5 +21,5 @@ export function Counter({ value, suffix = '', reducedMotion = false }:
     if (ref.current) io.observe(ref.current)
     return () => { io.disconnect(); cancelAnimationFrame(raf) }
   }, [value, reducedMotion])
-  return <span ref={ref}>{n.toLocaleString()}{suffix}</span>
+  return <span ref={ref}>{n.toLocaleString('en-US')}{suffix}</span>
 }
