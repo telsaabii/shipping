@@ -5,7 +5,7 @@ export function Counter({ value, suffix = '', reducedMotion = false }:
   const [n, setN] = useState(reducedMotion ? value : 0)
   const ref = useRef<HTMLSpanElement>(null)
   useEffect(() => {
-    if (reducedMotion) return
+    if (reducedMotion) { setN(value); return }
     let raf = 0, start = 0
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return

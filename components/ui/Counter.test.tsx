@@ -12,4 +12,10 @@ describe('Counter', () => {
     render(<Counter value={50000} suffix="+" reducedMotion />)
     expect(screen.getByText('50,000+')).toBeInTheDocument()
   })
+
+  it('snaps to the final value when reducedMotion arrives after mount', () => {
+    const { rerender } = render(<Counter value={120} suffix="+" />)
+    rerender(<Counter value={120} suffix="+" reducedMotion />)
+    expect(screen.getByText('120+')).toBeInTheDocument()
+  })
 })
