@@ -4,7 +4,7 @@ import { useGLTF } from '@react-three/drei'
 import { Box3, Group, Vector3 } from 'three'
 import { buildRoad, sampleRoad } from './road'
 
-const TRUCK_URL = '/delivery_truck_2.glb'
+const TRUCK_URL = '/models/truck.glb'
 
 // --- TUNED IN THE BROWSER (Task 9) ---
 // The GLB is ~591 units long natively (logged bbox). 7.7 / 591 ≈ 0.013 → ~7.7-unit truck.
