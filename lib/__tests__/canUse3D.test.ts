@@ -8,7 +8,8 @@ function stub({ reduce = false, width = 1280, webgl = true }) {
   Object.defineProperty(window, 'innerWidth', { value: width, configurable: true })
   vi.spyOn(document, 'createElement').mockImplementation(((tag: string) => {
     if (tag === 'canvas') return { getContext: () => (webgl ? {} : null) } as unknown as HTMLCanvasElement
-    return document.createElement.wrappedMethod?.(tag) ?? ({} as HTMLElement)
+    // These tests only ever request 'canvas'; non-canvas tags don't need the real impl.
+    return {} as HTMLElement
   }) as typeof document.createElement)
 }
 
