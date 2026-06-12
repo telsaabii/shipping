@@ -20,7 +20,7 @@ function makeVehicleMesh(mode: 'sea' | 'air' | 'land') {
 // filtered vehicle count to guarantee speeds[i] is never undefined → NaN.
 const filteredRoutes = c.routes.filter(r => c.hero.showVehicles.includes(r.mode))
 
-export function Globe({ onReady }: { onReady: () => void }) {
+export function Globe({ onReady, paused = false }: { onReady: () => void; paused?: boolean }) {
   const ref = useRef<any>(null)
   // Size speeds to filteredRoutes.length (6), not showVehicles.length (3),
   // so every vehicle index maps to a valid speed — no NaN positions.
@@ -37,10 +37,28 @@ export function Globe({ onReady }: { onReady: () => void }) {
     }))
   )
 
+  // Mount effect: configure autoRotate and cap pixel ratio for mobile GPUs (spec §4.4).
   useEffect(() => {
     const g = ref.current
-    if (g) { g.controls().autoRotate = true; g.controls().autoRotateSpeed = 0.4 }
-    let raf = 0, frames = 0
+    if (g) {
+      g.controls().autoRotate = true
+      g.controls().autoRotateSpeed = 0.4
+      // spec §4.4: cap pixel ratio to 1.5 to limit GPU load on high-DPR mobile displays.
+      g.renderer?.()?.setPixelRatio?.(Math.min(window.devicePixelRatio || 1, 1.5))
+    }
+  }, [])
+
+  // Animation loop: restarts when paused changes. When paused, globe.gl's internal
+  // render loop (arcs/autorotate) is suspended to save battery (spec §4.4).
+  useEffect(() => {
+    const g = ref.current
+    if (paused) {
+      g?.pauseAnimation?.()
+      return
+    }
+    g?.resumeAnimation?.()
+    let raf = 0
+    let frames = 0
     const tick = () => {
       setVehicles(prev => {
         prev.forEach((v, i) => {
@@ -58,7 +76,7 @@ export function Globe({ onReady }: { onReady: () => void }) {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [onReady])
+  }, [paused, onReady])
 
   return (
     <GlobeGL

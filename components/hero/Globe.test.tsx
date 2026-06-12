@@ -6,4 +6,7 @@ describe('Globe', () => {
   it('mounts without throwing', () => {
     expect(() => render(<Globe onReady={() => {}} />)).not.toThrow()
   })
+  it('mounts with paused without throwing', () => {
+    expect(() => render(<Globe onReady={() => {}} paused />)).not.toThrow()
+  })
 })
