@@ -1,5 +1,3 @@
-import type AxeCore from 'axe-core'
-
 declare module '@vitest/expect' {
   interface Assertion<T = any> {
     toHaveNoViolations(): void
