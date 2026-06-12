@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shipping Landing Page
 
-## Getting Started
+Multi-tenant shipping company landing page built with Next.js 15, Tailwind CSS, and Framer Motion. One codebase, one config file per client — no component edits needed to white-label a new site.
 
-First, run the development server:
+## Dev commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev      # start dev server at http://localhost:3000
+npm test         # run Vitest unit + a11y tests
+npm run build    # production build + type-check
+npx tsc --noEmit # type-check only
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Adding a client (§5.4)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Copy the reference config**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   cp config/clients/prime-shipping.ts config/clients/my-client.ts
+   ```
 
-## Learn More
+2. **Edit values** in `config/clients/my-client.ts` — company name, colors, routes, copy, contact details.  
+   Lines marked `// ⚠️` are placeholders that need real data from the client before going live.
 
-To learn more about Next.js, take a look at the following resources:
+3. **Drop assets** into `public/clients/<slug>/`:
+   - `logo.jpg` — square logo, at least 72 × 72 px
+   - `hero-poster.webp` — wide hero image, at least 1920 × 1080 px
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Point the active config** at your new client:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```ts
+   // config/active.ts
+   import { myClient } from '@/config/clients/my-client'
+   export const activeConfig = myClient
+   ```
 
-## Deploy on Vercel
+5. `npm run dev` — done. No component edits required.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Land-route waypoint contract
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Routes with `mode: 'land'` **must** include `waypoints`. Every waypoint and every straight segment between consecutive points (including origin → first waypoint and last waypoint → destination) must remain on land. The map interpolates linearly between points, so add intermediate waypoints wherever a straight line would cross water or follow an impossible path. See `config/types.ts` for the full contract comment.
+
+## Tenant font override
+
+By default the site uses the built-in Poppins (headings) and Inter (body) loaded via `next/font`. A tenant can swap typefaces without touching code by setting `fontHeading`/`fontBody` to a concrete font-family string in their config (e.g. `'"DM Sans", sans-serif'`). Loading the font file is the tenant's responsibility — system font stacks work with zero loading. See `lib/theme.ts` for implementation details.
+
+## ⚠️ Placeholder values
+
+Values marked `// ⚠️` throughout the client configs are client-confirmation placeholders. Audit all of them before any public deployment.
