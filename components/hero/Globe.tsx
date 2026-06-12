@@ -25,6 +25,10 @@ export function Globe({ onReady }: { onReady: () => void }) {
   // Size speeds to filteredRoutes.length (6), not showVehicles.length (3),
   // so every vehicle index maps to a valid speed — no NaN positions.
   const speeds = useRef(filteredRoutes.map(() => Math.random() * 0.0008 + 0.0006))
+  const readyFired = useRef(false)
+  // Datum objects are intentionally mutable: tick mutates them in place so
+  // three-globe sees stable references and reuses cached meshes each frame
+  // rather than rebuilding all 6 BoxGeometries + Materials on every rAF.
   const [vehicles, setVehicles] = useState(
     filteredRoutes.map((r, i) => ({
       route: r,
@@ -38,11 +42,18 @@ export function Globe({ onReady }: { onReady: () => void }) {
     if (g) { g.controls().autoRotate = true; g.controls().autoRotateSpeed = 0.4 }
     let raf = 0, frames = 0
     const tick = () => {
-      setVehicles(prev => prev.map((v, i) => {
-        const t = (v.t + speeds.current[i]) % 1
-        return { ...v, t, ...buildVehicleFrame(c.origin.coords, v.route, t) }
-      }))
-      if (++frames === 3) onReady() // poster cross-fades out after a few healthy frames
+      setVehicles(prev => {
+        prev.forEach((v, i) => {
+          v.t = (v.t + speeds.current[i]) % 1
+          Object.assign(v, buildVehicleFrame(c.origin.coords, v.route, v.t))
+        })
+        return [...prev] // new array ref for React; stable datum refs so three-globe reuses meshes
+      })
+      frames++
+      if (!readyFired.current && frames >= 3 && ref.current?.renderer?.()?.getContext?.()) {
+        readyFired.current = true
+        onReady() // poster cross-fades out only after a verified-healthy frame
+      }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
