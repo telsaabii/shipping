@@ -1,13 +1,14 @@
 import { useMemo, useRef, type RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
-import { Group, Vector3 } from 'three'
+import { Box3, Group, Vector3 } from 'three'
 import { buildRoad, sampleRoad } from './road'
 
 const TRUCK_URL = '/delivery_truck_2.glb'
 
-// --- TUNE THESE IN THE BROWSER (Task 9) ---
-const TRUCK_SCALE = 1.5          // start here; adjust until the truck reads ~6 units long
+// --- TUNED IN THE BROWSER (Task 9) ---
+// The GLB is ~591 units long natively (logged bbox). 7.7 / 591 ≈ 0.013 → ~7.7-unit truck.
+const TRUCK_SCALE = 0.013
 const TRUCK_YAW_OFFSET = Math.PI // model forward axis is unknown; rotate so it faces travel
 // Chase camera offsets (in world units), expressed relative to truck heading.
 const CAM_BACK = 9               // distance behind the truck
@@ -17,7 +18,19 @@ const CAM_PULLBACK_EXTRA = 10    // additional pull-back applied over the final 
 
 export function Truck({ progressRef }: { progressRef: RefObject<number> }) {
   const { scene } = useGLTF(TRUCK_URL)
-  const model = useMemo(() => scene.clone(), [scene])
+  // Clone, then recenter the model in its own (pre-scale) units so it's centered
+  // on X/Z and its base sits at y=0. This makes grounding independent of wherever
+  // the GLB's pivot happens to be. The offset is applied inside the scaled group
+  // below, so these native-unit shifts scale down with the truck.
+  const model = useMemo(() => {
+    const m = scene.clone()
+    const box = new Box3().setFromObject(m)
+    const center = box.getCenter(new Vector3())
+    m.position.x -= center.x
+    m.position.z -= center.z
+    m.position.y -= box.min.y
+    return m
+  }, [scene])
   const group = useRef<Group>(null)
   const curve = useMemo(() => buildRoad(), [])
   const camera = useThree(s => s.camera)
@@ -47,7 +60,10 @@ export function Truck({ progressRef }: { progressRef: RefObject<number> }) {
 
   return (
     <group ref={group}>
-      <primitive object={model} scale={TRUCK_SCALE} />
+      {/* Scale wraps the recentering offset so the truck stays centered + grounded. */}
+      <group scale={TRUCK_SCALE}>
+        <primitive object={model} />
+      </group>
     </group>
   )
 }

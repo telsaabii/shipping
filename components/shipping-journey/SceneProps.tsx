@@ -1,7 +1,7 @@
 // Activates R3F's JSX augmentation for intrinsic elements (<mesh>, <boxGeometry>, …).
 // Type-only so it's fully erased at runtime — the Canvas already loads fiber.
 import type {} from '@react-three/fiber'
-import { WAREHOUSE_POS, PORT_POS, DESTINATION_POS, ROAD_START, ROAD_END } from './road'
+import { WAREHOUSE_POS, PORT_POS, DESTINATION_POS } from './road'
 
 const CONTAINER_COLORS = ['#d94f4f', '#3f7fbf', '#e0a93f', '#4fae6f']
 
@@ -47,10 +47,6 @@ export function SceneProps() {
           <meshStandardMaterial color="#2f6f66" />
         </mesh>
       </group>
-
-      {/* Subtle endpoints markers so the road reads as start→end (debug-friendly, low cost) */}
-      <mesh position={ROAD_START}><sphereGeometry args={[0.4]} /><meshStandardMaterial color="#ffffff" /></mesh>
-      <mesh position={ROAD_END}><sphereGeometry args={[0.4]} /><meshStandardMaterial color="#ffffff" /></mesh>
     </group>
   )
 }

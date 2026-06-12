@@ -7,7 +7,10 @@ export const ROAD_START: [number, number, number] = [-30, 0, 10]
 export const ROAD_END: [number, number, number] = [30, 0, -8]
 
 // Scene-prop anchor points (consumed by SceneProps so they sit along the path).
-export const WAREHOUSE_POS: [number, number, number] = [-34, 0, 12]
+// The warehouse sits beside-and-ahead of the road start so the chase camera
+// (which begins behind the truck at ~[-36, 4.5, 17]) frames it as a backdrop
+// the truck pulls away from, rather than clipping into its wall.
+export const WAREHOUSE_POS: [number, number, number] = [-38, 0, 4]
 export const PORT_POS: [number, number, number] = [2, 0, 14]
 export const DESTINATION_POS: [number, number, number] = [33, 0, -9]
 
