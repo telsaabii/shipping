@@ -9,8 +9,8 @@ import { Plane } from './Plane'
 // Dusk / golden-hour palette. The bg + fog share the warm horizon color so the
 // far skyline fades into the sky with no hard seam. These are starting points —
 // tune in the browser with the user (Task 8).
-const HORIZON = '#caa07a' // warm hazy dusk horizon — bg + fog
-const SUN_DIR: [number, number, number] = [-30, 5, -12] // low, west; Sky + sun agree
+const HORIZON = '#d6a878' // warm hazy dusk horizon — bg + fog
+const SUN_DIR: [number, number, number] = [-30, 3, -12] // low, west; Sky + sun agree
 
 export default function JourneyScene({ progressRef }: { progressRef: RefObject<number> }) {
   return (
@@ -21,7 +21,7 @@ export default function JourneyScene({ progressRef }: { progressRef: RefObject<n
         antialias: true,
         powerPreference: 'high-performance',
         toneMapping: ACESFilmicToneMapping,
-        toneMappingExposure: 1.05, // slight lift so the warm sun glows without clipping
+        toneMappingExposure: 1.15, // slight lift so the warm sun glows without clipping
       }}
       className="absolute inset-0"
     >
@@ -33,10 +33,10 @@ export default function JourneyScene({ progressRef }: { progressRef: RefObject<n
       <Sky
         distance={450000}
         sunPosition={SUN_DIR}
-        turbidity={9}
-        rayleigh={2.4}
-        mieCoefficient={0.012}
-        mieDirectionalG={0.86}
+        turbidity={10}
+        rayleigh={1.4}
+        mieCoefficient={0.02}
+        mieDirectionalG={0.9}
       />
 
       {/* Key light: low warm sun casting long shadows. Frustum covers the whole

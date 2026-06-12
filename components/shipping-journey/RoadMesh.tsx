@@ -16,7 +16,8 @@ export function RoadMesh() {
   return (
     <group>
       <mesh geometry={asphalt} receiveShadow>
-        <meshStandardMaterial color="#2b2f36" roughness={0.92} metalness={0.05} />
+        {/* Mid slate, not near-black — reads as a road against the warm dusk ground. */}
+        <meshStandardMaterial color="#4b4f58" roughness={0.85} metalness={0.05} />
       </mesh>
       {/* Slight lift above the asphalt to avoid z-fighting; warm dusk-lit stripe. */}
       <mesh geometry={centerline} position={[0, ROAD_Y * 0.5, 0]}>

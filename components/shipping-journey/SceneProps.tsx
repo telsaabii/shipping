@@ -80,14 +80,21 @@ export function SceneProps() {
       {/* Visible asphalt road under the truck. */}
       <RoadMesh />
 
-      {/* Beat 0 — Origin depot. */}
-      <Model url={M.warehouse} targetSize={16} position={WAREHOUSE_POS} rotationY={0.35} receiveShadow />
+      {/* Beat 0 — Origin depot. Pulled back/left of the anchor so it frames the
+          opening shot as a backdrop instead of clipping the camera. */}
+      <Model
+        url={M.warehouse}
+        targetSize={15}
+        position={[WAREHOUSE_POS[0] - 6, 0, WAREHOUSE_POS[2] - 7]}
+        rotationY={0.5}
+        receiveShadow
+      />
       {DEPOT_BUILDINGS.map((b, i) => (
         <Model key={`depot-${i}`} url={b.url} targetSize={b.size} position={b.pos} rotationY={b.ry} receiveShadow />
       ))}
 
-      {/* Beat 1 — Port / container yard. */}
-      <Model url={M.crane} targetSize={18} position={[1, 0, 20]} rotationY={Math.PI / 2} />
+      {/* Beat 1 — Port / container yard, straddling the stacks at the port anchor. */}
+      <Model url={M.crane} targetSize={18} position={[PORT_POS[0] - 1, 0, PORT_POS[2] + 6]} rotationY={Math.PI / 2} />
       {CONTAINERS.map((c, i) => (
         <Model
           key={`cont-${i}`}
