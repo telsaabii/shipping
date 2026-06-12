@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { panelForProgress, PANEL_COUNT } from '@/components/shipping-journey/journeyPanels'
+import { panelForProgress, PANEL_COUNT } from '@/components/shipping-journey/panelProgress'
 
 describe('panelForProgress', () => {
   it('maps scroll progress to one of four panels', () => {
