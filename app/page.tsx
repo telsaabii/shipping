@@ -3,9 +3,7 @@ import { Footer } from '@/components/layout/Footer'
 import { WhatsAppFab } from '@/components/layout/WhatsAppFab'
 import { Hero } from '@/components/sections/Hero'
 import { TrustStrip } from '@/components/sections/TrustStrip'
-import { Services } from '@/components/sections/Services'
-import { WhyUs } from '@/components/sections/WhyUs'
-import { HowItWorks } from '@/components/sections/HowItWorks'
+import { ShippingJourney } from '@/components/shipping-journey/ShippingJourney'
 import { Coverage } from '@/components/sections/Coverage'
 import { Stats } from '@/components/sections/Stats'
 import { FinalCta } from '@/components/sections/FinalCta'
@@ -18,9 +16,7 @@ export default function Page() {
       <main>
         <Hero />
         <TrustStrip />
-        <Services />
-        <WhyUs />
-        <HowItWorks />
+        <ShippingJourney />
         <Coverage />
         <Stats />
         <FinalCta />
