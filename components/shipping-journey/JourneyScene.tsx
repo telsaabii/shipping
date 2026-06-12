@@ -4,6 +4,7 @@ import { Environment, Lightformer, PerspectiveCamera, Sky } from '@react-three/d
 import { ACESFilmicToneMapping } from 'three'
 import { Truck } from './Truck'
 import { SceneProps } from './SceneProps'
+import { Plane } from './Plane'
 
 // Dusk / golden-hour palette. The bg + fog share the warm horizon color so the
 // far skyline fades into the sky with no hard seam. These are starting points —
@@ -69,6 +70,7 @@ export default function JourneyScene({ progressRef }: { progressRef: RefObject<n
       <Suspense fallback={null}>
         <Truck progressRef={progressRef} />
         <SceneProps />
+        <Plane />
       </Suspense>
     </Canvas>
   )
