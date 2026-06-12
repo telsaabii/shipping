@@ -21,7 +21,7 @@ export function WorldMap() {
   return (
     <div className="relative rounded-2xl bg-[radial-gradient(ellipse_at_55%_45%,#123962,#0a1d34)] p-2">
       <span className="absolute right-3 top-3 z-10 rounded-full bg-[var(--sky-500)] px-2.5 py-1 text-[10px] font-extrabold text-[var(--navy-900)]">
-        TO · WORLDWIDE
+        🌍 TO · WORLDWIDE
       </span>
       <ComposableMap
         projection="geoEqualEarth"
