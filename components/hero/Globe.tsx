@@ -45,6 +45,9 @@ export function Globe({ onReady, paused = false }: { onReady: () => void; paused
       g.controls().autoRotateSpeed = 0.4
       // spec §4.4: cap pixel ratio to 1.5 to limit GPU load on high-DPR mobile displays.
       g.renderer?.()?.setPixelRatio?.(Math.min(window.devicePixelRatio || 1, 1.5))
+      // Start looking at the tenant's origin so the route fan-out is the first thing visitors see.
+      // -10/+10 nudge frames origin off-center so more arcs are visible; altitude 2.2 shows the full sphere.
+      g.pointOfView({ lat: c.origin.coords.lat - 10, lng: c.origin.coords.lng + 10, altitude: 2.2 }, 0)
     }
   }, [])
 
