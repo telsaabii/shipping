@@ -24,7 +24,7 @@ export function Navbar() {
     <header className={`fixed inset-x-0 top-0 z-50 transition ${solid ? 'bg-[var(--navy-800)]/95 shadow-lg py-3' : 'py-5'}`}>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6">
         <a href="#" className="flex items-center gap-3 font-heading font-extrabold">
-          <img src={c.company.logo} alt={c.company.name} className="h-9 w-9 rounded-lg object-cover" />
+          <img src={c.company.logo} alt="" className="h-9 w-9 rounded-lg object-cover" />
           <span>{c.company.name}</span>
         </a>
         <div className="hidden items-center gap-7 text-sm text-white/80 md:flex">

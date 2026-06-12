@@ -1,4 +1,5 @@
 import * as Icons from 'lucide-react'
+import type { ComponentType } from 'react'
 import { activeConfig as c } from '@/config/active'
 import { Section } from '@/components/ui/Section'
 
@@ -9,7 +10,7 @@ export function HowItWorks() {
         <h2 className="font-heading text-3xl font-extrabold md:text-4xl">Shipping with {c.company.name} is simple.</h2>
         <ol className="mt-12 grid gap-8 md:grid-cols-4">
           {c.howItWorks.map(s => {
-            const I = (Icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[s.icon] ?? Icons.Circle
+            const I = (Icons as unknown as Record<string, ComponentType<{ className?: string }>>)[s.icon] ?? Icons.Circle
             return (
               <li key={s.step} className="relative">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--sky-500)] font-heading text-lg font-extrabold text-[var(--navy-900)]">{s.step}</div>

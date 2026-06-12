@@ -33,24 +33,26 @@ export function QuoteForm() {
               onSubmit={handleSubmit(() => setSent(true))}
             >
               {c.quoteForm.fields.map(f => (
-                <label key={f} className={`text-sm ${f === 'message' ? 'sm:col-span-2' : ''}`}>
+                <label key={f} htmlFor={f} className={`text-sm ${f === 'message' ? 'sm:col-span-2' : ''}`}>
                   <span className="mb-1 block text-white/70">{LABELS[f]}</span>
                   {f === 'message' ? (
                     <textarea
+                      id={f}
                       rows={4}
-                      aria-label={LABELS[f]}
+                      aria-describedby={`${f}-error`}
                       {...register(f, { required: true })}
                       className="w-full rounded-lg border border-white/15 bg-white/5 p-3"
                     />
                   ) : (
                     <input
-                      aria-label={LABELS[f]}
+                      id={f}
+                      aria-describedby={`${f}-error`}
                       {...register(f, { required: true })}
                       className="w-full rounded-lg border border-white/15 bg-white/5 p-3"
                     />
                   )}
                   {errors[f] && (
-                    <span className="text-xs text-red-400">Required</span>
+                    <span id={`${f}-error`} role="alert" className="text-xs text-red-400">Required</span>
                   )}
                 </label>
               ))}

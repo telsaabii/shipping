@@ -1,4 +1,5 @@
 import * as Icons from 'lucide-react'
+import type { ComponentType } from 'react'
 import { activeConfig as c } from '@/config/active'
 import { Section } from '@/components/ui/Section'
 
@@ -9,7 +10,7 @@ export function WhyUs() {
         <h2 className="font-heading text-3xl font-extrabold md:text-4xl">Why shippers choose {c.company.name}.</h2>
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {c.valueProps.map(v => {
-            const I = (Icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[v.icon] ?? Icons.Check
+            const I = (Icons as unknown as Record<string, ComponentType<{ className?: string }>>)[v.icon] ?? Icons.Check
             return (
               <div key={v.title} className="flex gap-4">
                 <I className="h-7 w-7 shrink-0 text-[var(--sky-300)]" />

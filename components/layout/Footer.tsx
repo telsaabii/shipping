@@ -13,7 +13,7 @@ export function Footer() {
         </div>
         {c.footer.columns.map(col => (
           <div key={col.heading}>
-            <h4 className="font-heading text-sm font-bold text-white/80">{col.heading}</h4>
+            <h3 className="font-heading text-sm font-bold text-white/80">{col.heading}</h3>
             <ul className="mt-3 space-y-2 text-sm text-white/55">
               {col.links.map(l => (
                 <li key={l.label}>

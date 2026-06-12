@@ -34,6 +34,7 @@ export function Hero() {
   return (
     <section ref={sectionRef} className="relative min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_72%_40%,#1a4f7e,#0a1d34_60%)]">
       <div className="absolute right-0 top-0 h-full w-full md:w-[55%]">
+        <span className="sr-only">Animated globe showing sea, air and land shipping routes</span>
         {use3D && <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`} aria-hidden>
           <GlobeErrorBoundary><Globe onReady={() => setReady(true)} paused={!visible} /></GlobeErrorBoundary></div>}
         <img src={c.company.heroPoster} alt="" aria-hidden
@@ -45,7 +46,7 @@ export function Hero() {
             {h.headline} <span className="text-[var(--sky-300)]">{h.headlineEmphasis}</span></h1>
           <p className="mt-5 max-w-md text-white/70">{h.subhead}</p>
           <div className="mt-8 flex gap-4">
-            <Button href={h.primaryCta.href}>{h.primaryCta.label} →</Button>
+            <Button href={h.primaryCta.href}>{h.primaryCta.label} <span aria-hidden="true">→</span></Button>
             <Button href={h.secondaryCta.href} variant="secondary">{h.secondaryCta.label}</Button>
           </div>
           <div className="mt-7 flex gap-6 text-xs uppercase tracking-widest text-white/50">
