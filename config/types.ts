@@ -7,8 +7,42 @@ export interface RouteConfig {
   waypoints?: LatLng[] // REQUIRED for 'land' routes. Every point must be on land AND no straight segment between consecutive waypoints may cross water — add intermediate waypoints to keep every leg overland (vehicles interpolate linearly between waypoints).
 }
 
+export type JourneyStepId = 'pickup' | 'customs' | 'freight' | 'tracking' | 'delivered'
+export interface JourneyStep {
+  id: JourneyStepId
+  eyebrow: string // "Step 1"
+  title: string
+  body: string
+}
+export interface JourneyConfig {
+  title: string
+  steps: JourneyStep[] // render order = journey order; marker/route derive from this
+  cta: { label: string; href: string }
+}
+
+export type ServiceId = 'freight' | 'customs' | 'doorToDoor'
+export interface ServiceItem { id: ServiceId; title: string; body: string; image?: string }
+
+export type TrustIconId = 'worldwide' | 'customs' | 'doorToDoor' | 'support'
+export interface TrustItem { id: TrustIconId; label: string }
+
+export interface ContactConfig {
+  phone: string // display form, e.g. '+961 76 558 811'
+  whatsapp: string // digits only for wa.me, e.g. '96176558811'
+  mapQuery: string // place query for the keyless Google Maps embed
+  mapLabel: string // accessible title for the map iframe
+  mapUrl: string // "Open in Maps" deep link (exact place)
+  identityLine: string // one-line company descriptor under the name
+}
+
+export interface QuoteConfig {
+  title: string
+  intro: string
+  sendLabel: string // label on the "send to WhatsApp" action
+}
+
 export interface SiteConfig {
-  company: { name: string; tagline: string; logo: string; heroPoster: string }
+  company: { name: string; tagline: string; heroPoster: string }
   theme: {
     navy900: string; navy800: string; navy700: string
     sky500: string; sky300: string; cream50: string
@@ -22,22 +56,11 @@ export interface SiteConfig {
     secondaryCta: { label: string; href: string }
     showVehicles: TransportMode[]
   }
-  origin: { label: string; city: string; coords: LatLng; mapsEmbedUrl: string }
+  origin: { label: string; city: string; coords: LatLng }
   routes: RouteConfig[]
-  trustStrip: { stats?: string[]; logos?: string[] }
-  services: { icon: string; title: string; blurb: string }[]
-  valueProps: { icon: string; title: string; text: string }[]
-  howItWorks: { step: number; title: string; text: string; icon: string }[]
-  stats: { value: number; suffix?: string; label: string }[]
-  finalCta: { heading: string; primary: { label: string; href: string }; whatsapp: string }
-  contact: { address: string; phone: string; whatsapp: string; email: string; mapsEmbedUrl: string }
-  quoteForm: { fields: QuoteField[]; submitTo: string }
-  footer: {
-    columns: { heading: string; links: { label: string; href: string }[] }[]
-    social: { platform: string; href: string }[]
-    certifications?: string[]
-  }
+  journey: JourneyConfig
+  services: ServiceItem[]
+  trust: TrustItem[]
+  contact: ContactConfig
+  quote: QuoteConfig
 }
-export type QuoteField =
-  | 'origin' | 'destination' | 'cargoType' | 'weight'
-  | 'name' | 'email' | 'phone' | 'message'

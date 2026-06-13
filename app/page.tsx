@@ -1,29 +1,21 @@
-import { Navbar } from '@/components/layout/Navbar'
-import { Footer } from '@/components/layout/Footer'
-import { WhatsAppFab } from '@/components/layout/WhatsAppFab'
 import { Hero } from '@/components/sections/Hero'
-import { TrustStrip } from '@/components/sections/TrustStrip'
-import { ShippingJourney } from '@/components/shipping-journey/ShippingJourney'
-import { Coverage } from '@/components/sections/Coverage'
-import { Stats } from '@/components/sections/Stats'
-import { FinalCta } from '@/components/sections/FinalCta'
-import { QuoteForm } from '@/components/sections/QuoteForm'
+import { Journey } from '@/components/sections/journey/Journey'
+import { Services } from '@/components/sections/services/Services'
+import { TrustStrip } from '@/components/sections/trust/TrustStrip'
+import { Contact } from '@/components/sections/contact/Contact'
+import { Footer } from '@/components/layout/Footer'
 
 export default function Page() {
   return (
     <>
-      <Navbar />
       <main>
         <Hero />
+        <Journey />
+        <Services />
         <TrustStrip />
-        <ShippingJourney />
-        <Coverage />
-        <Stats />
-        <FinalCta />
-        <QuoteForm />
+        <Contact />
       </main>
       <Footer />
-      <WhatsAppFab />
     </>
   )
 }

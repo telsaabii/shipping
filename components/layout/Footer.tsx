@@ -1,34 +1,53 @@
+import { Phone, MessageCircle, MapPin } from 'lucide-react'
 import { activeConfig as c } from '@/config/active'
 
+// Section nav labels are structural (UI chrome), so they live here rather than in config.
+const NAV = [
+  { label: 'Services', href: '#services' },
+  { label: 'How it works', href: '#journey' },
+  { label: 'Get a quote', href: '#quote' },
+]
+
 export function Footer() {
+  const { company, contact, origin } = c
+  const year = new Date().getFullYear()
   return (
-    <footer className="bg-[var(--navy-900)] border-t border-white/10 py-12">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:grid-cols-3">
+    <footer className="border-t border-white/10 bg-[var(--ink-900)] text-white/80">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-3 font-heading font-extrabold">
-            <img src={c.company.logo} alt="" className="h-9 w-9 rounded-lg object-cover" />
-            {c.company.name}
-          </div>
-          <p className="mt-3 text-sm text-white/50">{c.company.tagline}</p>
+          <p className="font-heading text-lg font-bold text-white">{company.name}</p>
+          <p className="mt-2 text-sm text-white/60">{company.tagline}</p>
+          <p className="mt-1 text-sm text-white/60">{contact.identityLine}</p>
         </div>
-        {c.footer.columns.map(col => (
-          <div key={col.heading}>
-            <h3 className="font-heading text-sm font-bold text-white/80">{col.heading}</h3>
-            <ul className="mt-3 space-y-2 text-sm text-white/55">
-              {col.links.map(l => (
-                <li key={l.label}>
-                  <a href={l.href} className="hover:text-white">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+
+        <nav aria-label="Footer">
+          <ul className="flex flex-col gap-2 text-sm">
+            {NAV.map((n) => (
+              <li key={n.href}>
+                <a href={n.href} className="transition-colors hover:text-white">{n.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex flex-col gap-2 text-sm">
+          <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-white">
+            <MessageCircle size={16} aria-hidden /> WhatsApp
+          </a>
+          <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} className="inline-flex items-center gap-2 transition-colors hover:text-white">
+            <Phone size={16} aria-hidden /> {contact.phone}
+          </a>
+          <span className="inline-flex items-center gap-2 text-white/60">
+            <MapPin size={16} aria-hidden /> {origin.city}
+          </span>
+        </div>
       </div>
-      <p className="mt-10 text-center text-xs text-white/40">
-        © {c.company.name}. {(c.footer.certifications ?? []).join(' · ')}
-      </p>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto max-w-6xl px-6 py-5 text-xs text-white/50">
+          © {year} {company.name}. All rights reserved.
+        </div>
+      </div>
     </footer>
   )
 }

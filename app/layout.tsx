@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable}`}>
-      <body style={themeToCssVars(activeConfig.theme)} className="bg-[var(--navy-900)] text-white antialiased">
+    <html lang="en" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
+      <body style={themeToCssVars(activeConfig.theme)} className="bg-[var(--navy-900)] text-white antialiased" suppressHydrationWarning>
         {children}
       </body>
     </html>

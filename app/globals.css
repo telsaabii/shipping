@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme {
+  --animate-marquee: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 :root {
   --navy-900:#0a1d34; --navy-800:#0e2440; --navy-700:#16335a;
   --sky-500:#5a9fd4; --sky-300:#8fc1e8; --cream-50:#f4f3ef;

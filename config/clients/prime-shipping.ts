@@ -4,8 +4,7 @@ export const primeShipping: SiteConfig = {
   company: {
     name: 'Prime Shipping',
     tagline: 'Think local, ship global.',
-    logo: '/clients/prime-shipping/logo.jpg',
-    heroPoster: '/clients/prime-shipping/hero-poster.webp',
+    heroPoster: '/clients/prime-shipping/hero-poster.webp?v=2',
   },
   theme: {
     navy900: '#0a1d34', navy800: '#0e2440', navy700: '#16335a',
@@ -25,7 +24,6 @@ export const primeShipping: SiteConfig = {
   origin: {
     label: 'Prime Shipping HQ', city: 'Beirut, Lebanon',
     coords: { lat: 33.8918743, lng: 35.506568 },
-    mapsEmbedUrl: 'https://maps.google.com/maps?q=33.8918743,35.506568&z=14&output=embed',
   },
   // ⚠️ example lanes — replace with Prime's real routes
   routes: [
@@ -38,57 +36,50 @@ export const primeShipping: SiteConfig = {
     { mode: 'land', to: { label: 'Damascus', lat: 33.51, lng: 36.29 },
       waypoints: [{ lat: 33.82, lng: 35.62 }, { lat: 33.66, lng: 35.93 }, { lat: 33.55, lng: 36.1 }] },
   ],
-  trustStrip: { stats: ['120+ countries', '24/7 support', '20+ years', 'IATA / FIATA member'] }, // ⚠️ confirm
-  services: [
-    { icon: 'Ship', title: 'Sea Freight', blurb: 'FCL & LCL container shipping across every major trade lane, at the best rates.' },
-    { icon: 'Plane', title: 'Air Freight', blurb: 'Fast, reliable air cargo when time matters — express and consolidated.' },
-    { icon: 'Truck', title: 'Land Freight', blurb: 'Trucking and overland transport for regional and last-mile delivery.' },
-    { icon: 'FileCheck', title: 'Customs Clearing', blurb: 'In-house Lebanese customs expertise that clears your cargo without the headaches.' },
-    { icon: 'PackageCheck', title: 'Door-to-Door', blurb: 'One partner from origin pickup to final delivery. You never coordinate a hand-off.' },
-  ],
-  valueProps: [
-    { icon: 'Stamp', title: 'In-house customs expertise', text: 'Lebanese customs handled by our own specialists.' },
-    { icon: 'DoorOpen', title: 'True door-to-door', text: 'Pickup to delivery, fully managed.' },
-    { icon: 'UserCheck', title: 'A dedicated agent', text: 'One point of contact per shipment.' },
-    { icon: 'Radar', title: 'Real-time updates', text: 'Know where your cargo is, always.' },
-    { icon: 'MessageCircle', title: 'WhatsApp support', text: 'Reach us the way you actually work.' },
-    { icon: 'ShieldCheck', title: 'Fully insured', text: 'Cargo covered end to end.' },
-  ],
-  howItWorks: [
-    { step: 1, title: 'Request a quote', text: 'Tell us what, from where, to where.', icon: 'FileText' },
-    { step: 2, title: 'We pick up', text: 'We collect from your origin.', icon: 'Truck' },
-    { step: 3, title: 'Customs & transit', text: 'We clear and move it.', icon: 'Globe2' },
-    { step: 4, title: 'Delivered to your door', text: 'Straight to the final address.', icon: 'PackageCheck' },
-  ],
-  stats: [ // ⚠️ placeholders
-    { value: 50000, suffix: '+', label: 'Shipments delivered' },
-    { value: 120, label: 'Countries served' },
-    { value: 98, suffix: '%', label: 'On-time delivery' },
-    { value: 250000, suffix: 't', label: 'Cargo moved / yr' },
-  ],
-  finalCta: {
-    heading: 'Ready to ship worldwide?',
-    primary: { label: 'Get a Quote', href: '#quote' },
-    whatsapp: '9610000000', // ⚠️ real number
-  },
-  contact: {
-    address: 'Beirut, Lebanon', // ⚠️ full address
-    phone: '+961 0 000 000', whatsapp: '9610000000', email: 'info@primeshipping.example', // ⚠️
-    mapsEmbedUrl: 'https://maps.google.com/maps?q=33.8918743,35.506568&z=14&output=embed',
-  },
-  quoteForm: {
-    fields: ['origin', 'destination', 'cargoType', 'weight', 'name', 'email', 'phone', 'message'],
-    submitTo: 'mailto:info@primeshipping.example', // ⚠️
-  },
-  footer: {
-    columns: [
-      { heading: 'Services', links: [
-        { label: 'Sea Freight', href: '#services' }, { label: 'Air Freight', href: '#services' },
-        { label: 'Land Freight', href: '#services' }, { label: 'Customs Clearing', href: '#services' } ] },
-      { heading: 'Company', links: [
-        { label: 'Coverage', href: '#coverage' }, { label: 'How it works', href: '#how' },
-        { label: 'Contact', href: '#quote' } ] },
+  journey: {
+    title: 'From pickup to final delivery — one connected journey.',
+    steps: [
+      { id: 'pickup', eyebrow: 'Step 1', title: 'Request & Pickup',
+        body: 'Tell us what you’re shipping, from where, and to where. We collect your cargo and start the journey.' },
+      { id: 'customs', eyebrow: 'Step 2', title: 'Documentation & Customs',
+        body: 'We handle the paperwork — import/export documents and customs clearing — so nothing stalls at the border.' },
+      { id: 'freight', eyebrow: 'Step 3', title: 'Sea, Air or Land Freight',
+        body: 'Your shipment moves by the best route for its time, cost, and cargo type — across ocean, sky, or road.' },
+      { id: 'tracking', eyebrow: 'Step 4', title: 'Tracking & Coordination',
+        body: 'You stay informed at every leg, with clear status updates while your cargo is in motion.' },
+      { id: 'delivered', eyebrow: 'Step 5', title: 'Delivered',
+        body: 'Your cargo arrives at its final destination — door to door, handled end to end.' },
     ],
-    social: [], certifications: ['IATA', 'FIATA'], // ⚠️ confirm
+    cta: { label: 'Request a Quote', href: '#quote' },
+  },
+  // ⚠️ services copy drafted from Instagram bio — confirm with client before deploy
+  services: [
+    { id: 'freight', title: 'Worldwide Freight', image: '/worldwidefreight.png',
+      body: 'Import & export by sea, air, and land — the right mode for your cargo, timeline, and budget.' },
+    { id: 'customs', title: 'Customs Clearing', image: '/clearing.png',
+      body: 'Import/export documentation and customs clearance handled end to end, so nothing stalls at the border.' },
+    { id: 'doorToDoor', title: 'Door-to-Door Delivery', image: '/doortodoor.webp',
+      body: 'Collection at origin through to final delivery — one partner accountable for every leg.' },
+  ],
+  // ⚠️ trust claims drafted from Instagram bio — confirm with client before deploy
+  trust: [
+    { id: 'worldwide', label: 'Worldwide sea, air & land' },
+    { id: 'customs', label: 'Customs clearing handled' },
+    { id: 'doorToDoor', label: 'True door-to-door' },
+    { id: 'support', label: 'Fast WhatsApp replies' },
+  ],
+  // ⚠️ confirm number, map location & display details with client before deploy
+  contact: {
+    phone: '+961 76 558 811',
+    whatsapp: '96176558811',
+    mapQuery: 'Prime Shipping Lebanon',
+    mapLabel: 'Prime Shipping location on Google Maps',
+    mapUrl: 'https://maps.app.goo.gl/DSPXp4wgHUWhtJoJA',
+    identityLine: 'Cargo & freight — worldwide import/export by sea, air & land.',
+  },
+  quote: {
+    title: 'Request a shipping quote',
+    intro: 'Tell us about your shipment and send it straight to our team on WhatsApp. We’ll reply with a quote.',
+    sendLabel: 'Send on WhatsApp',
   },
 }
